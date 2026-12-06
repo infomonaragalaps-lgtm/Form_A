@@ -22,6 +22,7 @@ const SURVEYOR_PERSIST_FIELDS = [
 
 const CARD_CONTAINERS = [
   "schoolChildrenContainer",
+  "jobSeekerChildrenContainer",
   "landsContainer",
   "livestockContainer",
   "vehiclesContainer",
@@ -37,8 +38,11 @@ const CARD_CONTAINERS = [
 ];
 
 const CONDITIONAL_WRAPS = [
+  "spouseDetailsCard",
+  "hh_job_role_wrap",
   "ch_school_children_wrap",
   "ch_not_attending_reason_wrap",
+  "ch_job_seeking_wrap",
   "ch_underweight_reason_wrap",
   "land_cards_wrap",
   "q27_livestock_other_wrap",
@@ -410,6 +414,76 @@ function calculateAgeFor2027() {
   if (typeof updateProgress === "function") updateProgress();
 }
 
+function calculateSpouseAgeFor2027() {
+  const dobInput = document.getElementById("hh_spouse_dob");
+  const ageInput = document.getElementById("hh_spouse_age_2027");
+  if (!dobInput || !ageInput) return;
+
+  if (!dobInput.value) {
+    ageInput.value = "";
+    if (typeof updateProgress === "function") updateProgress();
+    return;
+  }
+
+  const parts = dobInput.value.split("-");
+  if (parts.length !== 3) return;
+
+  const birthYear = Number(parts[0]);
+  const birthMonth = Number(parts[1]);
+  const birthDay = Number(parts[2]);
+
+  if (!birthYear || birthYear > 2027) {
+    ageInput.value = "";
+    return;
+  }
+
+  let ageIn2027 = 2027 - birthYear;
+  if (birthMonth > 12 || (birthMonth === 12 && birthDay > 31)) {
+    ageIn2027 -= 1;
+  }
+
+  ageInput.value = String(Math.max(0, ageIn2027));
+  if (typeof updateProgress === "function") updateProgress();
+}
+
+function toggleSpouseDetailsCard() {
+  const maritalSelect = document.getElementById("hh_marital_status");
+  const spouseCard = document.getElementById("spouseDetailsCard");
+  if (!maritalSelect || !spouseCard) return;
+
+  const isMarried = maritalSelect.value === "විවාහක";
+  spouseCard.classList.toggle("d-none", !isMarried);
+
+  if (!isMarried) {
+    const nameEl = document.getElementById("hh_spouse_name");
+    const dobEl = document.getElementById("hh_spouse_dob");
+    const ageEl = document.getElementById("hh_spouse_age_2027");
+    const occEl = document.getElementById("hh_spouse_occupation");
+    if (nameEl) nameEl.value = "";
+    if (dobEl) dobEl.value = "";
+    if (ageEl) ageEl.value = "";
+    if (occEl) occEl.value = "";
+  }
+
+  if (typeof updateProgress === "function") updateProgress();
+}
+
+function toggleJobSectorRole() {
+  const sectorSelect = document.getElementById("hh_job_sector");
+  const roleWrap = document.getElementById("hh_job_role_wrap");
+  if (!sectorSelect || !roleWrap) return;
+
+  const hasSector = Boolean(sectorSelect.value && sectorSelect.value.trim() !== "");
+  roleWrap.classList.toggle("d-none", !hasSector);
+
+  if (!hasSector) {
+    const roleInput = document.getElementById("hh_job_role");
+    if (roleInput) roleInput.value = "";
+  }
+
+  if (typeof updateProgress === "function") updateProgress();
+}
+
 function updateFamilyMembersCardSummary() {
   const inputs = document.querySelectorAll(".hh-member-count-input");
   let sum = 0;
@@ -464,6 +538,8 @@ function initSection01PersonalDetails() {
     });
   });
 
+  toggleSpouseDetailsCard();
+  toggleJobSectorRole();
   toggleSection01Conditionals();
   updateFamilyMembersCardSummary();
 }
@@ -493,6 +569,17 @@ function toggleSection03Children() {
     document.getElementById("notAttendingReasonWrap");
   if (notAttendingSelect && notAttendingReasonWrap) {
     notAttendingReasonWrap.classList.toggle("d-none", notAttendingSelect.value !== "ඇත");
+  }
+
+  const jobSeekingSelect = document.getElementById("ch_job_seeking");
+  const jobSeekingWrap = document.getElementById("ch_job_seeking_wrap");
+  const jobSeekingContainer = document.getElementById("jobSeekerChildrenContainer");
+  if (jobSeekingSelect && jobSeekingWrap) {
+    const isJobSeekerYes = jobSeekingSelect.value === "ඔව්";
+    jobSeekingWrap.classList.toggle("d-none", !isJobSeekerYes);
+    if (isJobSeekerYes && jobSeekingContainer && jobSeekingContainer.querySelectorAll(".dynamic-card").length === 0) {
+      addJobSeekerChildCard(false);
+    }
   }
 
   const underweightSelect = document.getElementById("ch_underweight");
@@ -546,14 +633,60 @@ function addSchoolChildCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
+function addJobSeekerChildCard(showRemove = true) {
+  const containerId = "jobSeekerChildrenContainer";
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const prefix = "රැකියා අපේක්ෂිත දරුවා";
+  const count = container.querySelectorAll(".dynamic-card").length + 1;
+
+  const card = createCardElement(
+    "job_seeker_child",
+    `${prefix} #${count}`,
+    showRemove,
+    containerId,
+    prefix,
+    `
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">21අ(i). දරුවාගේ නම</label>
+          <input type="text" class="form-control" data-field="child_name" placeholder="දරුවාගේ නම" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">21අ(ii). අධ්‍යාපන සුදුසුකම්</label>
+          <select class="form-select" data-field="education_qualification">
+            <option value="">තෝරන්න...</option>
+            <option value="සා/පෙළ">සා/පෙළ</option>
+            <option value="උ/පෙළ">උ/පෙළ</option>
+            <option value="ඩිප්ලෝමාධාරී">ඩිප්ලෝමාධාරී</option>
+            <option value="උසස් ඩිප්ලෝමාධාරී">උසස් ඩිප්ලෝමාධාරී</option>
+            <option value="උපාධිධාරි">උපාධිධාරි</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">21අ(iii). වෘත්තීය සුදුසුකම්</label>
+          <input type="text" class="form-control" data-field="vocational_qualification" placeholder="වෘත්තීය සුදුසුකම් ඇත්නම් සඳහන් කරන්න" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">21අ(iv). දුරකථන අංකය</label>
+          <input type="tel" class="form-control" data-field="phone" placeholder="07X XXX XXXX" />
+        </div>
+      </div>
+    `
+  );
+
+  appendCard(containerId, card);
+}
+
 function initSection03Children() {
   bindIfExists("ch_school_attending", "change", toggleSection03Children);
   bindIfExists("ch_not_attending", "change", toggleSection03Children);
+  bindIfExists("ch_job_seeking", "change", toggleSection03Children);
   bindIfExists("ch_underweight", "change", toggleSection03Children);
 
   toggleSection03Children();
 }
-
 // Section 04 (ඉඩම්) Logic
 function toggleSection04Land() {
   const statusSelect = document.getElementById("q20_land_ownership_status");
@@ -1707,7 +1840,6 @@ function addWelfareCard(showRemove = true) {
   );
   appendCard(containerId, card);
 }
-
 function addBankCard(showRemove = true) {
   const containerId = "bankContainer";
   const container = document.getElementById(containerId);
@@ -1856,10 +1988,11 @@ function updateProgress() {
   const keyIds = [
     "q2_dsd", "q3_gnd", "hh_full_name", "hh_nic", "hh_phone",
     "hh_ethnicity", "hh_religion", "hh_gender", "hh_dob", "hh_age_2027",
-    "hh_marital_status", "hh_permanent_address", "hh_mem_male",
+    "hh_marital_status", "hh_spouse_name", "hh_spouse_dob", "hh_spouse_age_2027",
+    "hh_spouse_occupation", "hh_permanent_address", "hh_mem_male",
     "hh_mem_female", "hh_female_headed", "hh_education", "hh_job_sector",
-    "hh_job_stability", "hh_training_status", "hh_license_status",
-    "ch_school_attending", "ch_not_attending", "ch_underweight",
+    "hh_job_role", "hh_job_stability", "hh_training_status", "hh_license_status",
+    "ch_school_attending", "ch_not_attending", "ch_job_seeking", "ch_underweight",
     "ch_malnourished", "ch_nutrition_aid", "q20_land_ownership_status",
     "q26_cultivated_extent", "q28_animal_count_by_type",
     "q29_gross_monthly_income", "q29a_home_garden_compost", "q29b_market_access",
@@ -1955,6 +2088,17 @@ function buildPayload() {
     });
   }
 
+  if (data.hh_marital_status !== "විවාහක") {
+    data.hh_spouse_name = "";
+    data.hh_spouse_dob = "";
+    data.hh_spouse_age_2027 = "";
+    data.hh_spouse_occupation = "";
+  }
+
+  if (!data.hh_job_sector) {
+    data.hh_job_role = "";
+  }
+
   const m = Number(data.hh_mem_male || 0);
   const f = Number(data.hh_mem_female || 0);
   const u18 = Number(data.hh_mem_under18 || 0);
@@ -1973,6 +2117,8 @@ function buildPayload() {
 
   data.school_children_cards =
     data.ch_school_attending === "ඔව්" ? collectCardData("schoolChildrenContainer") : [];
+  data.job_seeker_children_cards =
+    data.ch_job_seeking === "ඔව්" ? collectCardData("jobSeekerChildrenContainer") : [];
   data.land_cards =
     data.q20_land_ownership_status === "ඔව්" ? collectCardData("landsContainer") : [];
   data.livestock_cards = data.q33_livestock_status === "ඇත" ? collectCardData("livestockContainer") : [];
@@ -2065,7 +2211,7 @@ async function handleFormSubmit(e) {
   }
 
   if (certifyEl && !certifyEl.checked) {
-    showStep(9);
+    showStep(10);
     showStatus("error", "දත්ත Submit කිරීමට පෙර \"ඉහත තොරතුරු නිවැරදි හා සත්‍ය බවට මා සහතික කරමි.\" යන්න තෝරන්න.");
     return;
   }
@@ -2129,6 +2275,8 @@ function handleFormReset() {
   setDefaultValues();
   loadSurveyorPrefs();
   updateFamilyMembersCardSummary();
+  toggleSpouseDetailsCard();
+  toggleJobSectorRole();
   toggleSection01Conditionals();
   toggleSection03Children();
   toggleSection04Land();
