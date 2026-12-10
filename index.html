@@ -405,15 +405,15 @@
         </div>
       </section>
 
-      <!-- Section 03 / Step 03: 03. පවුලේ දරුවන්ගේ අධ්‍යාපන, සෞඛ්‍ය හා පෝෂණ තොරතුරු -->
+<!-- Section 03 / Step 03: 03. පවුලේ දරුවන්ගේ අධ්‍යාපන, සෞඛ්‍ය හා පෝෂණ තොරතුරු -->
       <section class="section-card d-none" data-step="3">
         <div class="section-header teal">
           <h2>03. පවුලේ දරුවන්ගේ අධ්‍යාපන, සෞඛ්‍ය හා පෝෂණ තොරතුරු</h2>
         </div>
         <div class="section-body">
-          <!-- 19. පාසල් යන වයසේ දරුවන් සිටීද? -->
+          <!-- 20. පාසල් යන වයසේ දරුවන් සිටීද? -->
           <div class="mb-3">
-            <label for="ch_school_attending" class="form-label">19. පාසල් යන වයසේ දරුවන් සිටීද?</label>
+            <label for="ch_school_attending" class="form-label">20. පාසල් යන වයසේ දරුවන් සිටීද?</label>
             <select id="ch_school_attending" name="ch_school_attending" class="form-select" onchange="toggleSection03Children()">
               <option value="">තෝරන්න...</option>
               <option value="ඔව්">ඔව්</option>
@@ -429,11 +429,11 @@
             <div id="schoolChildrenContainer"></div>
           </div>
 
-          <!-- 20 & 21 -->
+          <!-- 21 & 22 -->
           <div class="sub-panel">
             <div class="row g-3">
               <div class="col-md-5">
-                <label for="ch_not_attending" class="form-label">20. වසය අවුරුදු 16ට අඩු පාසල් නොයන දරුවන් සිටීද ?</label>
+                <label for="ch_not_attending" class="form-label">21. වසය අවුරුදු 16ට අඩු පාසල් නොයන දරුවන් සිටීද ?</label>
                 <select id="ch_not_attending" name="ch_not_attending" class="form-select" onchange="toggleSection03Children()">
                   <option value="">තෝරන්න...</option>
                   <option value="ඇත">ඇත</option>
@@ -441,16 +441,16 @@
                 </select>
               </div>
               <div class="col-md-7 d-none" id="ch_not_attending_reason_wrap">
-                <label for="ch_not_attending_reason" class="form-label">21. පාසල් නොයන්නේ නම් හේතුව</label>
+                <label for="ch_not_attending_reason" class="form-label">22. පාසල් නොයන්නේ නම් හේතුව</label>
                 <input type="text" id="ch_not_attending_reason" name="ch_not_attending_reason" class="form-control" placeholder="පාසල් නොයෑමට හේතුව" />
               </div>
             </div>
           </div>
 
-          <!-- 21අ. රැකියා අපේක්ෂිත දරුවන් සිටීද (ඔව් / නැත) -->
+          <!-- 22අ. රැකියා අපේක්ෂිත දරුවන් සිටීද (ඔව් / නැත) -->
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="ch_job_seeking" class="form-label">21අ. රැකියා අපේක්ෂිත දරුවන් සිටීද ?</label>
+              <label for="ch_job_seeking" class="form-label">22අ. රැකියා අපේක්ෂිත දරුවන් සිටීද ?</label>
               <select id="ch_job_seeking" name="ch_job_seeking" class="form-select" onchange="toggleSection03Children()">
                 <option value="">තෝරන්න...</option>
                 <option value="ඔව්">ඔව්</option>
@@ -467,11 +467,11 @@
             </div>
           </div>
 
-          <!-- 22 & 23 -->
+          <!-- 23 & 24 -->
           <div class="sub-panel">
             <div class="row g-3">
               <div class="col-md-5">
-                <label for="ch_underweight" class="form-label">22. බර අඩු දරුවන්</label>
+                <label for="ch_underweight" class="form-label">23. බර අඩු දරුවන්</label>
                 <select id="ch_underweight" name="ch_underweight" class="form-select" onchange="toggleSection03Children()">
                   <option value="">තෝරන්න...</option>
                   <option value="ඇත">ඇත</option>
@@ -479,17 +479,17 @@
                 </select>
               </div>
               <div class="col-md-7 d-none" id="ch_underweight_reason_wrap">
-                <label for="ch_underweight_reason" class="form-label">23. බර අඩුවීමට හේතුව</label>
+                <label for="ch_underweight_reason" class="form-label">24. බර අඩුවීමට හේතුව</label>
                 <input type="text" id="ch_underweight_reason" name="ch_underweight_reason" class="form-control" placeholder="බර අඩුවීමට හේතුව" />
               </div>
             </div>
           </div>
 
-          <!-- 24 & 25 -->
+          <!-- 25 & 26 -->
           <div class="sub-panel mb-0">
             <div class="row g-3">
               <div class="col-md-5">
-                <label for="ch_malnourished" class="form-label">24. මන්දපෝෂණයට දරුවන් ලක්ව</label>
+                <label for="ch_malnourished" class="form-label">25. මන්දපෝෂණයට දරුවන් ලක්ව</label>
                 <select id="ch_malnourished" name="ch_malnourished" class="form-select">
                   <option value="">තෝරන්න...</option>
                   <option value="ඇත">ඇත</option>
@@ -497,13 +497,14 @@
                 </select>
               </div>
               <div class="col-md-7">
-                <label for="ch_nutrition_aid" class="form-label">25. විස්තර / ලැබෙන පෝෂණ ආධාර</label>
+                <label for="ch_nutrition_aid" class="form-label">26. විස්තර / ලැබෙන පෝෂණ ආධාර</label>
                 <textarea id="ch_nutrition_aid" name="ch_nutrition_aid" class="form-control" placeholder="ත්‍රිපෝෂ, පාසල් පෝෂණ වැඩසටහන් හෝ වෙනත් පෝෂණ ආධාර විස්තර..."></textarea>
               </div>
             </div>
           </div>
         </div>
       </section>
+      
       <!-- Section 04 / Step 04: 04. ඉඩම් හිමිකම්, කෘෂිකර්මාන්තය, පශු සම්පත් හා ආර්ථික තත්ත්වය -->
       <section class="section-card d-none" data-step="4">
         <div class="section-header teal">
@@ -511,7 +512,7 @@
         </div>
         <div class="section-body">
           <div class="mb-3">
-            <label for="q20_land_ownership_status" class="form-label">ඔබට හෝ නිවැසියන්ට ඉඩම් පවතීද?</label>
+            <label for="q20_land_ownership_status" class="form-label">27. ඔබට හෝ නිවැසියන්ට ඉඩම් පවතීද?</label>
             <select id="q20_land_ownership_status" name="q20_land_ownership_status" class="form-select" onchange="toggleSection04Land()">
               <option value="">තෝරන්න...</option>
               <option value="ඔව්">ඔව්</option>
@@ -521,7 +522,7 @@
 
           <div class="sub-panel d-none mb-3" id="land_cards_wrap">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <span class="fw-bold text-dark">ඉඩම් විස්තර (21 - 25)</span>
+              <span class="fw-bold text-dark">ඉඩම් විස්තර (28 - 32)</span>
               <button type="button" class="btn btn-sm btn-add-item" id="addLandBtn" onclick="addLandCard(true)">+ තවත් ඉඩමක් එක් කරන්න</button>
             </div>
             <div id="landsContainer"></div>
@@ -530,11 +531,11 @@
           <div class="sub-panel">
             <div class="row g-3">
               <div class="col-md-6">
-                <label for="q26_cultivated_extent" class="form-label">26. වගා කර ඇති ඉඩම් ප්‍රමාණය</label>
+                <label for="q26_cultivated_extent" class="form-label">33. වගා කර ඇති ඉඩම් ප්‍රමාණය</label>
                 <input type="text" id="q26_cultivated_extent" name="q26_cultivated_extent" class="form-control" placeholder="අක්කර / රූඩ් / පර්චස්" />
               </div>
               <div class="col-md-6">
-                <label for="q29_gross_monthly_income" class="form-label">29. දළ මාසික ආදායම (රු.)</label>
+                <label for="q29_gross_monthly_income" class="form-label">36. දළ මාසික ආදායම (රු.)</label>
                 <input type="text" id="q29_gross_monthly_income" name="q29_gross_monthly_income" class="form-control" placeholder="රු." />
               </div>
             </div>
@@ -542,7 +543,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label class="form-label d-block">27. පශු සම්පත් ඇත්නම්</label>
+              <label class="form-label d-block">34. පශු සම්පත් ඇත්නම්</label>
               <div class="row g-2">
                 <div class="col-6 col-md-3">
                   <div class="form-check">
@@ -606,10 +607,10 @@
             </div>
 
             <div>
-              <label class="form-label d-block">28. සතුන් ප්‍රමාණය (වර්ගය අනුව)</label>
+              <label class="form-label d-block">35. සතුන් ප්‍රමාණය (වර්ගය අනුව)</label>
               <div id="q28_animal_counts_container" class="row g-2">
                 <div class="col-12 text-muted small" id="q28_empty_hint">
-                  27 වලින් පශු සම්පත් වර්ගයක් තෝරන්න — එවිට එම සත්ව වර්ගයට අදාළ සංඛ්‍යා (No.) box එක මෙහි දිස්වේ.
+                  34 වලින් පශු සම්පත් වර්ගයක් තෝරන්න — එවිට එම සත්ව වර්ගයට අදාළ සංඛ්‍යා (No.) box එක මෙහි දිස්වේ.
                 </div>
               </div>
               <input type="hidden" id="q28_animal_count_by_type" name="q28_animal_count_by_type" />
@@ -620,7 +621,7 @@
           <div class="sub-panel mb-0">
             <div class="row g-3">
               <div class="col-md-6">
-                <label for="q29a_home_garden_compost" class="form-label">30. ගෙවතු වගාව / කාබනික පොහොර නිෂ්පාදනය</label>
+                <label for="q29a_home_garden_compost" class="form-label">37. ගෙවතු වගාව / කාබනික පොහොර නිෂ්පාදනය</label>
                 <select id="q29a_home_garden_compost" name="q29a_home_garden_compost" class="form-select">
                   <option value="">තෝරන්න...</option>
                   <option value="සිදු කරයි">සිදු කරයි</option>
@@ -628,7 +629,7 @@
                 </select>
               </div>
               <div class="col-md-6">
-                <label for="q29b_market_access" class="form-label">31. නිෂ්පාදන අලෙවියට වෙළඳපොළක්</label>
+                <label for="q29b_market_access" class="form-label">38. නිෂ්පාදන අලෙවියට වෙළඳපොළක්</label>
                 <select id="q29b_market_access" name="q29b_market_access" class="form-select">
                   <option value="">තෝරන්න...</option>
                   <option value="ඇත">ඇත</option>
@@ -640,14 +641,14 @@
         </div>
       </section>
 
-      <!-- Section 05 / Step 05: 05. නිවාස, බලශක්තිය, පානීය ජලය හා සනීපාරක්ෂක පහසුකම් -->
+<!-- Section 05 / Step 05: 05. නිවාස, බලශක්තිය, පානීය ජලය හා සනීපාරක්ෂක පහසුකම් -->
       <section class="section-card d-none" data-step="5">
         <div class="section-header teal">
           <h2>05. නිවාස, බලශක්තිය, පානීය ජලය හා සනීපාරක්ෂක පහසුකම්</h2>
         </div>
         <div class="section-body">
           <div class="mb-3">
-            <label for="sec05_owns_house" class="form-label fw-bold">32. ඔබට නිවසක් හිමිද?</label>
+            <label for="sec05_owns_house" class="form-label fw-bold">39. ඔබට නිවසක් හිමිද?</label>
             <select id="sec05_owns_house" name="sec05_owns_house" class="form-select" onchange="toggleSection05Housing()">
               <option value="">තෝරන්න...</option>
               <option value="ඔව්">ඔව්</option>
@@ -657,7 +658,7 @@
 
           <div id="sec05_has_house_wrap" class="d-none">
             <div class="sub-panel">
-              <label for="q32_house_nature" class="form-label fw-bold">33. නිවසේ ස්වභාවය</label>
+              <label for="q32_house_nature" class="form-label fw-bold">40. නිවසේ ස්වභාවය</label>
               <select id="q32_house_nature" name="q32_house_nature" class="form-select">
                 <option value="">තෝරන්න...</option>
                 <option value="ස්ථිර නිවසක්">ස්ථිර නිවසක්</option>
@@ -673,7 +674,7 @@
             <div class="sub-panel">
               <div class="row g-3">
                 <div class="col-md-4">
-                  <label for="q33_floor_nature" class="form-label fw-bold">34. ගේ බිම් ස්වභාවය</label>
+                  <label for="q33_floor_nature" class="form-label fw-bold">41. ගේ බිම් ස්වභාවය</label>
                   <select id="q33_floor_nature" name="q33_floor_nature" class="form-select">
                     <option value="">තෝරන්න...</option>
                     <option value="සිමෙන්ති">සිමෙන්ති</option>
@@ -683,7 +684,7 @@
                   </select>
                 </div>
                 <div class="col-md-4">
-                  <label for="q34_roof_nature" class="form-label fw-bold">35. වහලේ ස්වභාවය</label>
+                  <label for="q34_roof_nature" class="form-label fw-bold">42. වහලේ ස්වභාවය</label>
                   <select id="q34_roof_nature" name="q34_roof_nature" class="form-select">
                     <option value="">තෝරන්න...</option>
                     <option value="උළු">උළු</option>
@@ -694,7 +695,7 @@
                   </select>
                 </div>
                 <div class="col-md-4">
-                  <label for="q35_wall_nature" class="form-label fw-bold">36. බිත්ති ස්වභාවය</label>
+                  <label for="q35_wall_nature" class="form-label fw-bold">43. බිත්ති ස්වභාවය</label>
                   <select id="q35_wall_nature" name="q35_wall_nature" class="form-select">
                     <option value="">තෝරන්න...</option>
                     <option value="කපරාදු කර තීන්ත ආලේප කර ඇත">කපරාදු කර තීන්ත ආලේප කර ඇත</option>
@@ -709,7 +710,7 @@
             </div>
 
             <div class="sub-panel">
-              <label class="form-label fw-bold d-block">37. පාවිච්චි කරන බලශක්තිය හා පුනර්ජනනීය බලශක්ති තත්ත්වය</label>
+              <label class="form-label fw-bold d-block">44. පාවිච්චි කරන බලශක්තිය හා පුනර්ජනනීය බලශක්ති තත්ත්වය</label>
               <div class="row g-2 mb-3">
                 <div class="col-6 col-md-3">
                   <div class="form-check">
@@ -751,12 +752,12 @@
 
             <div id="q36_solar_details_wrap" class="d-none">
               <div class="sub-panel">
-                <label for="q36_solar_capacity_kw" class="form-label fw-bold">38. සූර්ය පැනල ඇත්නම් ධාරිතාව (kW)</label>
+                <label for="q36_solar_capacity_kw" class="form-label fw-bold">45. සූර්ය පැනල ඇත්නම් ධාරිතාව (kW)</label>
                 <input type="text" id="q36_solar_capacity_kw" name="q36_solar_capacity_kw" class="form-control" placeholder="උදා: 5 kW" />
               </div>
 
               <div class="sub-panel">
-                <label for="q36_net_metering" class="form-label fw-bold">39. ජාතික පද්ධතියට විදුලිය ලබා දීම (Net Metering)</label>
+                <label for="q36_net_metering" class="form-label fw-bold">46. ජාතික පද්ධතියට විදුලිය ලබා දීම (Net Metering)</label>
                 <select id="q36_net_metering" name="q36_net_metering" class="form-select">
                   <option value="">තෝරන්න...</option>
                   <option value="ඇත">ඇත</option>
@@ -765,7 +766,7 @@
               </div>
 
               <div class="sub-panel">
-                <label for="q36_solar_project_potential" class="form-label fw-bold">40. සූර්ය බලශක්ති ව්‍යාපෘති හැකියාව (කවුරුවත් විමසීම)</label>
+                <label for="q36_solar_project_potential" class="form-label fw-bold">47. සූර්ය බලශක්ති ව්‍යාපෘති හැකියාව (කවුරුවත් විමසීම)</label>
                 <select id="q36_solar_project_potential" name="q36_solar_project_potential" class="form-select" onchange="toggleSection05Housing()">
                   <option value="">තෝරන්න...</option>
                   <option value="තවත් සූර්ය පැනල සවිකළ හැකිය">1. තවත් සූර්ය පැනල සවිකළ හැකිය</option>
@@ -774,13 +775,13 @@
               </div>
 
               <div id="q36_solar_issues_wrap" class="sub-panel d-none">
-                <label for="q39_solar_issues_textarea" class="form-label fw-bold">41. ගැටලු සඳහන් කරන්න</label>
+                <label for="q39_solar_issues_textarea" class="form-label fw-bold">48. ගැටලු සඳහන් කරන්න</label>
                 <textarea id="q39_solar_issues_textarea" name="q39_solar_issues_textarea" rows="3" class="form-control" placeholder="ගැටලු ඇත්නම් විස්තර සඳහන් කරන්න"></textarea>
               </div>
             </div>
 
             <div class="sub-panel">
-              <label class="form-label fw-bold d-block">42. පානීය ජල සැපයුම</label>
+              <label class="form-label fw-bold d-block">49. පානීය ජල සැපයුම</label>
               <div class="row g-2">
                 <div class="col-md-4">
                   <div class="form-check">
@@ -828,7 +829,7 @@
             </div>
 
             <div class="sub-panel">
-              <label for="q37_rainwater_harvesting" class="form-label fw-bold">43. වැසි ජල සාප්ප / වැසි ජල රැස්කිරීමේ පද්ධති (Rainwater Harvesting)</label>
+              <label for="q37_rainwater_harvesting" class="form-label fw-bold">50. වැසි ජල සාප්ප / වැසි ජල රැස්කිරීමේ පද්ධති (Rainwater Harvesting)</label>
               <select id="q37_rainwater_harvesting" name="q37_rainwater_harvesting" class="form-select">
                 <option value="">තෝරන්න...</option>
                 <option value="ඇත">ඇත</option>
@@ -837,7 +838,7 @@
             </div>
 
             <div class="sub-panel mb-0">
-              <label for="q38_toilet_nature" class="form-label fw-bold">44. වැසිකිළි ස්වභාවය</label>
+              <label for="q38_toilet_nature" class="form-label fw-bold">51. වැසිකිළි ස්වභාවය</label>
               <select id="q38_toilet_nature" name="q38_toilet_nature" class="form-select">
                 <option value="">තෝරන්න...</option>
                 <option value="ජල මුද්‍රිත">ජල මුද්‍රිත</option>
@@ -853,7 +854,7 @@
             <div class="sub-panel mb-0">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="q33_no_house_land" class="form-label fw-bold">33. නිවසක් සාදා ගැනීමට බලාපොරොත්තු වන ඉඩම</label>
+                  <label for="q33_no_house_land" class="form-label fw-bold">40. නිවසක් සාදා ගැනීමට බලාපොරොත්තු වන ඉඩම</label>
                   <select id="q33_no_house_land" name="q33_no_house_land" class="form-select">
                     <option value="">තෝරන්න...</option>
                     <option value="ඉඩමක් ඇත">ඉඩමක් ඇත</option>
@@ -861,7 +862,7 @@
                   </select>
                 </div>
                 <div class="col-md-6">
-                  <label for="q34_no_house_financial" class="form-label fw-bold">34. නිවසක් සෑදීමට මූල්‍යමය හැකියාව</label>
+                  <label for="q34_no_house_financial" class="form-label fw-bold">41. නිවසක් සෑදීමට මූල්‍යමය හැකියාව</label>
                   <select id="q34_no_house_financial" name="q34_no_house_financial" class="form-select">
                     <option value="">තෝරන්න...</option>
                     <option value="ඇත">ඇත</option>
@@ -874,14 +875,14 @@
         </div>
       </section>
 
-      <!-- Section 06 / Step 06: 06. සන්නිවේදන උපකරණ, ඩිජිටල් පහසුකම් හා වාහන හිමිකම් -->
+<!-- Section 06 / Step 06: 06. සන්නිවේදන උපකරණ, ඩිජිටල් පහසුකම් හා වාහන හිමිකම් -->
       <section class="section-card d-none" data-step="6">
         <div class="section-header teal">
           <h2>06. සන්නිවේදන උපකරණ, ඩිජිටල් පහසුකම් හා වාහන හිමිකම්</h2>
         </div>
         <div class="section-body">
           <div class="mb-3">
-            <label for="q45_has_phones" class="form-label fw-bold">45. ඔබගේ නිවසේ දුරකථන තිබේද?</label>
+            <label for="q45_has_phones" class="form-label fw-bold">52. ඔබගේ නිවසේ දුරකථන තිබේද?</label>
             <select id="q45_has_phones" name="q45_has_phones" class="form-select" onchange="toggleSection06CommVehicles()">
               <option value="">තෝරන්න...</option>
               <option value="ඔව්">ඔව්</option>
@@ -890,7 +891,7 @@
           </div>
 
           <div id="q46_phone_details_wrap" class="sub-panel d-none">
-            <label class="form-label fw-bold d-block mb-2">46. දුරකථන වර්ගය හා සංඛ්‍යාව</label>
+            <label class="form-label fw-bold d-block mb-2">53. දුරකථන වර්ගය හා සංඛ්‍යාව</label>
             <div class="row g-3">
               <div class="col-md-4">
                 <div class="form-check mb-2">
@@ -919,7 +920,7 @@
           </div>
 
           <div class="sub-panel">
-            <label for="q47_internet_facility" class="form-label fw-bold">47. අන්තර්ජාල පහසුකම් (Data / Wi-Fi)</label>
+            <label for="q47_internet_facility" class="form-label fw-bold">54. අන්තර්ජාල පහසුකම් (Data / Wi-Fi)</label>
             <select id="q47_internet_facility" name="q47_internet_facility" class="form-select">
               <option value="">තෝරන්න...</option>
               <option value="ඇත">ඇත</option>
@@ -929,7 +930,7 @@
           </div>
 
           <div class="mb-3">
-            <label for="q48_has_vehicles" class="form-label fw-bold">48. ඔබගේ නිවසේ වාහන තිබේද?</label>
+            <label for="q48_has_vehicles" class="form-label fw-bold">55. ඔබගේ නිවසේ වාහන තිබේද?</label>
             <select id="q48_has_vehicles" name="q48_has_vehicles" class="form-select" onchange="toggleSection06CommVehicles()">
               <option value="">තෝරන්න...</option>
               <option value="ඔව්">ඔව්</option>
@@ -938,6 +939,9 @@
           </div>
 
           <div id="q49_vehicle_cards_wrap" class="d-none">
+            <div class="mb-2">
+              <span class="form-label fw-bold">56. වාහන විස්තර</span>
+            </div>
             <div id="vehicle_cards_container">
               <div class="card border shadow-sm mb-3 vehicle-item-card">
                 <div class="card-body">
@@ -982,7 +986,7 @@
         </div>
       </section>
 
-      <!-- Step 07: ස්වාභාවික ආපදා අවදානම්, ප්‍රජා සමිති හා සංවර්ධන කටයුතු දායකත්වය -->
+<!-- Step 07: ස්වාභාවික ආපදා අවදානම්, ප්‍රජා සමිති හා සංවර්ධන කටයුතු දායකත්වය -->
       <section class="section-card d-none" data-step="7">
         <div class="section-header teal">
           <h2>07. ස්වාභාවික ආපදා අවදානම්, ප්‍රජා සමිති හා සංවර්ධන කටයුතු දායකත්වය</h2>
@@ -993,7 +997,7 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label for="q49_disaster_risk_status" class="form-label fw-semibold">
-                  49. ඔබ නිවසට හෝ ප්‍රදේශයට ආපදා අවදානම් ?
+                  57. ඔබ නිවසට හෝ ප්‍රදේශයට ආපදා අවදානම් ?
                 </label>
                 <select id="q49_disaster_risk_status" name="q49_disaster_risk_status" class="form-select">
                   <option value="">තෝරන්න...</option>
@@ -1034,7 +1038,7 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label for="q50_insurance_status" class="form-label fw-semibold">
-                  50. රක්ෂණ ආවරණ:
+                  58. රක්ෂණ ආවරණ:
                 </label>
                 <select id="q50_insurance_status" name="q50_insurance_status" class="form-select">
                   <option value="">තෝරන්න...</option>
@@ -1049,7 +1053,7 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label for="q51_society_participation_status" class="form-label fw-semibold">
-                  51. ප්‍රජා සංවර්ධන සමිතිවලට දායකත්වය ලබා දේ ද?
+                  59. ප්‍රජා සංවර්ධන සමිතිවලට දායකත්වය ලබා දේ ද?
                 </label>
                 <select id="q51_society_participation_status" name="q51_society_participation_status" class="form-select">
                   <option value="">තෝරන්න...</option>
@@ -1124,7 +1128,7 @@
             <div class="row g-3">
               <div class="col-md-8">
                 <label for="q52_dev_participation" class="form-label fw-semibold">
-                  52. 2025 වර්ෂයෙන් පසු ගමේ ක්‍රියාත්මක වූ සංවර්ධන කටයුතුවලදී හා ශ්‍රමදානවලදී ලබා දුන් දායකත්වය:
+                  60. 2025 වර්ෂයෙන් පසු ගමේ ක්‍රියාත්මක වූ සංවර්ධන කටයුතුවලදී හා ශ්‍රමදානවලදී ලබා දුන් දායකත්වය:
                 </label>
                 <select id="q52_dev_participation" name="q52_dev_participation" class="form-select">
                   <option value="">තෝරන්න...</option>
@@ -1135,7 +1139,7 @@
             </div>
 
             <div id="q53_contribution_wrap" class="d-none mt-3">
-              <label class="form-label fw-semibold">53. දායක වූ ආකාරය:</label>
+              <label class="form-label fw-semibold">61. දායක වූ ආකාරය:</label>
               <div class="check-grid">
                 <label class="check-tile">
                   <input type="checkbox" class="form-check-input" name="q53_contribution_type" value="1. ශ්‍රමයෙන් දායක වුණා" />
@@ -1164,7 +1168,7 @@
         </div>
       </section>
 
-      <!-- Step 08: ආධාර, විදෙස්ගතවූවන් හා සුභසාධන තොරතුරු (54 - 80) -->
+<!-- Step 08: ආධාර, විදෙස්ගතවූවන් හා සුභසාධන තොරතුරු (62 - 88) -->
       <section class="section-card d-none" data-step="8">
         <div class="section-header violet">
           <h2>08. ආධාර, විදෙස්ගතවූවන් හා සුභසාධන තොරතුරු</h2>
@@ -1172,7 +1176,7 @@
         <div class="section-body">
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q54_material_aid_status" class="form-label">54. ඔබ පවුලට ද්‍රව්‍ය ආධාර හිමි වී තිබේද?</label>
+              <label for="q54_material_aid_status" class="form-label">62. ඔබ පවුලට ද්‍රව්‍ය ආධාර හිමි වී තිබේද?</label>
               <select id="q54_material_aid_status" name="q54_material_aid_status" class="form-select" onchange="toggleConditional('q54_material_aid_status', 'material_aid_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1181,7 +1185,7 @@
             </div>
             <div class="d-none" id="material_aid_wrap">
               <div class="sub-panel-header">
-                <span>55 - 57. ද්‍රව්‍ය ආධාර විස්තර</span>
+                <span>63 - 65. ද්‍රව්‍ය ආධාර විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addMaterialAidBtn">+ තවත් ආධාරයක් එක් කරන්න</button>
               </div>
               <div id="materialAidContainer"></div>
@@ -1190,7 +1194,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q58_cash_aid_status" class="form-label">58. ඔබ පවුලට ආධාර මුදල් හිමි වේද?</label>
+              <label for="q58_cash_aid_status" class="form-label">66. ඔබ පවුලට ආධාර මුදල් හිමි වේද?</label>
               <select id="q58_cash_aid_status" name="q58_cash_aid_status" class="form-select" onchange="toggleConditional('q58_cash_aid_status', 'cash_aid_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1199,7 +1203,7 @@
             </div>
             <div class="d-none" id="cash_aid_wrap">
               <div class="sub-panel-header">
-                <span>59 - 61. ආධාර මුදල් විස්තර</span>
+                <span>67 - 69. ආධාර මුදල් විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addCashAidBtn">+ තවත් මුදල් ආධාරයක් එක් කරන්න</button>
               </div>
               <div id="cashAidContainer"></div>
@@ -1208,7 +1212,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q62_abroad_status" class="form-label">62. ඔබ පවුලේ විදෙස් ගත වූවන් සිටීද?</label>
+              <label for="q62_abroad_status" class="form-label">70. ඔබ පවුලේ විදෙස් ගත වූවන් සිටීද?</label>
               <select id="q62_abroad_status" name="q62_abroad_status" class="form-select" onchange="toggleConditional('q62_abroad_status', 'abroad_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1217,7 +1221,7 @@
             </div>
             <div class="d-none" id="abroad_wrap">
               <div class="sub-panel-header">
-                <span>63 - 64. විදෙස්ගත වූවන්ගේ විස්තර</span>
+                <span>71 - 72. විදෙස්ගත වූවන්ගේ විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addAbroadBtn">+ තවත් අයෙක් එක් කරන්න</button>
               </div>
               <div id="abroadContainer"></div>
@@ -1226,7 +1230,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q65_orphan_status" class="form-label">65. මව පියා අහිමි වූ දරුවන් සිටී ද?</label>
+              <label for="q65_orphan_status" class="form-label">73. මව පියා අහිමි වූ දරුවන් සිටී ද?</label>
               <select id="q65_orphan_status" name="q65_orphan_status" class="form-select" onchange="toggleConditional('q65_orphan_status', 'orphan_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1235,7 +1239,7 @@
             </div>
             <div class="d-none" id="orphan_wrap">
               <div class="sub-panel-header">
-                <span>66 - 67. මව / පියා අහිමි වූ දරුවන්ගේ විස්තර</span>
+                <span>74 - 75. මව / පියා අහිමි වූ දරුවන්ගේ විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addOrphanBtn">+ තවත් දරුවෙක් එක් කරන්න</button>
               </div>
               <div id="orphanContainer"></div>
@@ -1244,7 +1248,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q68_disability_status" class="form-label">68. විශේෂ ආබාධ සහිත පුද්ගලයින් සිටී ද?</label>
+              <label for="q68_disability_status" class="form-label">76. විශේෂ ආබාධ සහිත පුද්ගලයින් සිටී ද?</label>
               <select id="q68_disability_status" name="q68_disability_status" class="form-select" onchange="toggleConditional('q68_disability_status', 'disability_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1253,7 +1257,7 @@
             </div>
             <div class="d-none" id="disability_wrap">
               <div class="sub-panel-header">
-                <span>69 - 72. විශේෂ ආබාධ සහිත පුද්ගලයින්ගේ විස්තර</span>
+                <span>77 - 80. විශේෂ ආබාධ සහිත පුද්ගලයින්ගේ විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addDisabilityBtn">+ තවත් අයෙක් එක් කරන්න</button>
               </div>
               <div id="disabilityContainer"></div>
@@ -1262,7 +1266,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q73_addiction_status" class="form-label">73. මත්පැන් / දුම්වැටි / මත්ද්‍රව්‍ය වලට ඇබ්බැහි වූවන් සිටී ද?</label>
+              <label for="q73_addiction_status" class="form-label">81. මත්පැන් / දුම්වැටි / මත්ද්‍රව්‍ය වලට ඇබ්බැහි වූවන් සිටී ද?</label>
               <select id="q73_addiction_status" name="q73_addiction_status" class="form-select" onchange="toggleConditional('q73_addiction_status', 'addiction_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1271,7 +1275,7 @@
             </div>
             <div class="d-none" id="addiction_wrap">
               <div class="sub-panel-header">
-                <span>74 - 75. ඇබ්බැහි වූවන්ගේ විස්තර</span>
+                <span>82 - 83. ඇබ්බැහි වූවන්ගේ විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addAddictionBtn">+ තවත් අයෙක් එක් කරන්න</button>
               </div>
               <div id="addictionContainer"></div>
@@ -1280,7 +1284,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q76_welfare_status" class="form-label">76. රජයේ විවිධ සමාජ ආධාර ලබන පුද්ගලයින් සිටී ද?</label>
+              <label for="q76_welfare_status" class="form-label">84. රජයේ විවිධ සමාජ ආධාර ලබන පුද්ගලයින් සිටී ද?</label>
               <select id="q76_welfare_status" name="q76_welfare_status" class="form-select" onchange="toggleConditional('q76_welfare_status', 'welfare_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1289,7 +1293,7 @@
             </div>
             <div class="d-none" id="welfare_wrap">
               <div class="sub-panel-header">
-                <span>77 - 80. රජයේ / සමාජ ආධාර ලබන පුද්ගලයින්ගේ විස්තර</span>
+                <span>85 - 88. රජයේ / සමාජ ආධාර ලබන පුද්ගලයින්ගේ විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addWelfareBtn">+ තවත් අයෙක් එක් කරන්න</button>
               </div>
               <div id="welfareContainer"></div>
@@ -1298,7 +1302,7 @@
         </div>
       </section>
 
-      <!-- Step 09: ආර්ථික සහයෝගීතා, බැංකු හා ණය තොරතුරු (81 - 88) -->
+<!-- Step 09: ආර්ථික සහයෝගීතා, බැංකු හා ණය තොරතුරු (89 - 96) -->
       <section class="section-card d-none" data-step="9">
         <div class="section-header rose">
           <h2>09. ආර්ථික සහයෝගීතා, බැංකු හා ණය තොරතුරු</h2>
@@ -1310,7 +1314,7 @@
 
           <div class="sub-panel">
             <div class="sub-panel-header">
-              <span>බැංකු ගිණුම් විස්තර</span>
+              <span>89 - 91. බැංකු ගිණුම් විස්තර</span>
               <button type="button" class="btn btn-add-item" id="addBankBtn">+ තවත් ගිණුමක් එක් කරන්න</button>
             </div>
             <div id="bankContainer"></div>
@@ -1318,7 +1322,7 @@
 
           <div class="sub-panel">
             <div class="mb-3">
-              <label for="q52_loan_status" class="form-label">84. පවුලේ සාමාජිකයින් දැනට ණය පහසුකම් ලබාගෙන තිබේද?</label>
+              <label for="q52_loan_status" class="form-label">92. පවුලේ සාමාජිකයින් දැනට ණය පහසුකම් ලබාගෙන තිබේද?</label>
               <select id="q52_loan_status" name="q52_loan_status" class="form-select" onchange="toggleConditional('q52_loan_status', 'loan_wrap')">
                 <option value="">තෝරන්න...</option>
                 <option value="නැත">නැත</option>
@@ -1327,7 +1331,7 @@
             </div>
             <div class="d-none" id="loan_wrap">
               <div class="sub-panel-header">
-                <span>ණය පහසුකම් විස්තර</span>
+                <span>93 - 96. ණය පහසුකම් විස්තර</span>
                 <button type="button" class="btn btn-add-item" id="addLoanBtn">+ තවත් ණයක් එක් කරන්න</button>
               </div>
               <div id="loanContainer"></div>
@@ -1342,10 +1346,13 @@
           <h2>10. සමීක්ෂක නිලධාරියාගේ නිගමන සහ පවුල් වර්ගීකරණය (නිලධාරියා විසින් අදාළ කොටු තුළ ✓ සලකුණ යොදන්න)</h2>
         </div>
         <div class="section-body">
+          <div class="mb-2">
+            <span class="form-label fw-bold">97. සමීක්ෂක නිලධාරියාගේ නිගමන සහ පවුල් වර්ගීකරණය</span>
+          </div>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="cat-box">
-                <div class="cat-title">(අ) සමාජ ආරක්ෂණ හා සුභසාධන නිගමන:</div>
+                <div class="cat-title">97(අ). සමාජ ආරක්ෂණ හා සුභසාධන නිගමන:</div>
                 <div class="check-grid single-col">
                   <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09a_social" value="රජය/ප්‍රජාව විසින් රැකබලා ගත යුතු අන්ත අසරණ පවුලකි" /> <span>රජය/ප්‍රජාව විසින් රැකබලා ගත යුතු අන්ත අසරණ පවුලකි</span></label>
                   <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09a_social" value="අස්වැසුම / මහජන ආධාර ලාභී පවුලකි" /> <span>අස්වැසුම / මහජන ආධාර ලාභී පවුලකි</span></label>
@@ -1358,7 +1365,7 @@
 
             <div class="col-md-6">
               <div class="cat-box">
-                <div class="cat-title">(ආ) නිවාස හා මූලික යටිතල පහසුකම් නිගමන:</div>
+                <div class="cat-title">97(ආ). නිවාස හා මූලික යටිතල පහසුකම් නිගමන:</div>
                 <div class="check-grid single-col">
                   <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09b_housing" value="කඩිනම් නිවාස ආධාර හිමිවිය යුතු පවුලකි" /> <span>කඩිනම් නිවාස ආධාර හිමිවිය යුතු පවුලකි</span></label>
                   <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09b_housing" value="නිවාස ඉදිකිරීමට රජයේ ඉඩමක් ලබාදිය යුතු පවුලකි" /> <span>නිවාස ඉදිකිරීමට රජයේ ඉඩමක් ලබාදිය යුතු පවුලකි</span></label>
@@ -1371,7 +1378,7 @@
           </div>
 
           <div class="cat-box mb-3">
-            <div class="cat-title">(ඇ) ආර්ථික සංවර්ධන හා ජීවනෝපාය නිගමන:</div>
+            <div class="cat-title">97(ඇ). ආර්ථික සංවර්ධන හා ජීවනෝපාය නිගමන:</div>
             <div class="check-grid">
               <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09c_livelihood" value="කෘෂිකාර්මික / පශු සම්පත් ව්‍යාපෘති සඳහා සුදුසු පවුලකි" /> <span>කෘෂිකාර්මික / පශු සම්පත් ව්‍යාපෘති සඳහා සුදුසු පවුලකි</span></label>
               <label class="check-tile"><input type="checkbox" class="form-check-input" name="q09c_livelihood" value="ස්වයං රැකියා / කුඩා ව්‍යාපාර ණය හා වෘත්තීය පුහුණු සඳහා සුදුසු පවුලකි" /> <span>ස්වයං රැකියා / කුඩා ව්‍යාපාර ණය හා වෘත්තීය පුහුණු සඳහා සුදුසු පවුලකි</span></label>
@@ -1380,7 +1387,7 @@
           </div>
 
           <div class="cat-box">
-            <div class="cat-title">(ඈ) සමීක්ෂක නිලධාරියාගේ විශේෂ නිර්දේශ සටහන:</div>
+            <div class="cat-title">97(ඈ). සමීක්ෂක නිලධාරියාගේ විශේෂ නිර්දේශ සටහන:</div>
             <label for="q09d_officer_note" class="form-label">
               ඉහත තොරතුරු හා නිවසේ සැබෑ තත්ත්වය නිරීක්ෂණය කිරීමෙන් පසු, මෙම පවුල සඳහා කඩිනමින් ඉටුවිය යුතු ප්‍රමුඛතම අවශ්‍යතාව වන්නේ:
             </label>
