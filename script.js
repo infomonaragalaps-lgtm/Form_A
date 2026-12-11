@@ -235,7 +235,7 @@ function validateCurrentStep() {
     if (!dsd || !gnd) {
       showNavAlert(
         "warning",
-        "ඊළඟ කොටසට යාමට පෙර අනිවාර්ය (*) තොරතුරු (ප්‍රාදේශීය ලේකම් කොට්ඨාසය සහ ග්‍රාම නිලධාරී වසම) තෝරන්න."
+        "ඊළඟ කොටසට යාමට පෙර අනිවාර්ය (*) තොරතුරු (02. ප්‍රාදේශීය ලේකම් කොට්ඨාසය සහ 03. ග්‍රාම නිලධාරී වසම) තෝරන්න."
       );
       return false;
     }
@@ -248,7 +248,7 @@ function validateCurrentStep() {
     if (fullNameEl && !fullName) {
       showNavAlert(
         "warning",
-        "ඊළඟ කොටසට යාමට පෙර අනිවාර්ය (*) තොරතුර (01. සම්පූර්ණ නම) ඇතුළත් කරන්න."
+        "ඊළඟ කොටසට යාමට පෙර අනිවාර්ය (*) තොරතුර (09. සම්පූර්ණ නම) ඇතුළත් කරන්න."
       );
       return false;
     }
@@ -493,7 +493,9 @@ function updateFamilyMembersCardSummary() {
     if (input.value !== digitsOnly) {
       input.value = digitsOnly;
     }
-    sum += Number(digitsOnly || 0);
+    if (input.id === "hh_mem_male" || input.id === "hh_mem_female") {
+      sum += Number(digitsOnly || 0);
+    }
   });
 
   const previewEl = document.getElementById("hhTotalMembersPreview");
@@ -611,19 +613,19 @@ function addSchoolChildCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">පාසල් යන දරුවාගේ නම</label>
+          <label class="form-label">(i). පාසල් යන දරුවාගේ නම</label>
           <input type="text" class="form-control" data-field="child_name" placeholder="දරුවාගේ නම" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">පාසලේ නම</label>
+          <label class="form-label">(ii). පාසලේ නම</label>
           <input type="text" class="form-control" data-field="school_name" placeholder="පාසලේ නම" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">ශ්‍රේණිය</label>
+          <label class="form-label">(iii). ශ්‍රේණිය</label>
           <input type="text" class="form-control" data-field="grade" placeholder="උදා: 8 ශ්‍රේණිය" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">උපන් දිනය</label>
+          <label class="form-label">(iv). උපන් දිනය</label>
           <input type="date" class="form-control" data-field="dob" />
         </div>
       </div>
@@ -650,11 +652,11 @@ function addJobSeekerChildCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">21අ(i). දරුවාගේ නම</label>
+          <label class="form-label">(i). දරුවාගේ නම</label>
           <input type="text" class="form-control" data-field="child_name" placeholder="දරුවාගේ නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">21අ(ii). අධ්‍යාපන සුදුසුකම්</label>
+          <label class="form-label">(ii). අධ්‍යාපන සුදුසුකම්</label>
           <select class="form-select" data-field="education_qualification">
             <option value="">තෝරන්න...</option>
             <option value="සා/පෙළ">සා/පෙළ</option>
@@ -665,11 +667,11 @@ function addJobSeekerChildCard(showRemove = true) {
           </select>
         </div>
         <div class="col-md-6">
-          <label class="form-label">21අ(iii). වෘත්තීය සුදුසුකම්</label>
+          <label class="form-label">(iii). වෘත්තීය සුදුසුකම්</label>
           <input type="text" class="form-control" data-field="vocational_qualification" placeholder="වෘත්තීය සුදුසුකම් ඇත්නම් සඳහන් කරන්න" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">21අ(iv). දුරකථන අංකය</label>
+          <label class="form-label">(iv). දුරකථන අංකය</label>
           <input type="tel" class="form-control" data-field="phone" placeholder="07X XXX XXXX" />
         </div>
       </div>
@@ -687,6 +689,7 @@ function initSection03Children() {
 
   toggleSection03Children();
 }
+
 // Section 04 (ඉඩම්) Logic
 function toggleSection04Land() {
   const statusSelect = document.getElementById("q20_land_ownership_status");
@@ -857,7 +860,7 @@ function syncLivestockCountInputs() {
   if (selectedAnimals.length === 0) {
     container.innerHTML = `
       <div class="col-12 text-muted small" id="q28_empty_hint">
-        27 වලින් පශු සම්පත් වර්ගයක් තෝරන්න — එවිට එම සත්ව වර්ගයට අදාළ සංඛ්‍යා (No.) box එක මෙහි දිස්වේ.
+        43 වලින් පශු සම්පත් වර්ගයක් තෝරන්න — එවිට එම සත්ව වර්ගයට අදාළ සංඛ්‍යා (No.) box එක මෙහි දිස්වේ.
       </div>
     `;
     serializeLivestockCounts();
@@ -1019,6 +1022,7 @@ function handleSec06VehicleTypeChange(selectEl) {
     numInput.value = "";
   }
 }
+
 function handleVehicleTypeChange(selectEl) {
   handleSec06VehicleTypeChange(selectEl);
 }
@@ -1037,7 +1041,7 @@ function addSec06VehicleCard() {
       </div>
       <div class="row g-3">
         <div class="col-md-4">
-          <label class="form-label fw-semibold">වාහන වර්ගය</label>
+          <label class="form-label fw-semibold">(i). වාහන වර්ගය</label>
           <select name="vehicle_type[]" class="form-select vehicle-type-select">
             <option value="">තෝරන්න...</option>
             <option value="පාපැදි">පාපැදි</option>
@@ -1052,11 +1056,11 @@ function addSec06VehicleCard() {
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label fw-semibold">වාහන අයිතිකරුගේ නම</label>
+          <label class="form-label fw-semibold">(ii). වාහන අයිතිකරුගේ නම</label>
           <input type="text" name="vehicle_owner_name[]" class="form-control" placeholder="අයිතිකරුගේ නම" />
         </div>
         <div class="col-md-4 vehicle-number-col">
-          <label class="form-label fw-semibold">වාහන අංකය</label>
+          <label class="form-label fw-semibold">(iii). වාහන අංකය</label>
           <input type="text" name="vehicle_number[]" class="form-control vehicle-number-input" placeholder="උදා: WP ABC-1234" />
         </div>
       </div>
@@ -1076,10 +1080,14 @@ function refreshSec06VehicleCardLabels() {
     if (titleEl) {
       titleEl.textContent = `වාහනය ${String(idx + 1).padStart(2, "0")}`;
     }
-    const selectEl = card.querySelector(".vehicle-type-select");
-    if (selectEl) {
-      handleSec06VehicleTypeChange(selectEl);
+    const typeSelect = card.querySelector(".vehicle-type-select");
+    if (typeSelect) {
+      handleSec06VehicleTypeChange(typeSelect);
     }
+    const labels = card.querySelectorAll(".row.g-3 > div > label.form-label");
+    if (labels[0]) labels[0].textContent = "(i). වාහන වර්ගය";
+    if (labels[1]) labels[1].textContent = "(ii). වාහන අයිතිකරුගේ නම";
+    if (labels[2]) labels[2].textContent = "(iii). වාහන අංකය";
   });
 }
 
@@ -1132,9 +1140,8 @@ function initSection06CommVehicles() {
 
   toggleSection06CommVehicles();
 }
-
 // ==========================================
-// Section 07: ආපදා අවදානම්, රක්ෂණ හා ප්‍රජා සහභාගීත්වය (49 - 53)
+// Section 07: ආපදා අවදානම්, රක්ෂණ හා ප්‍රජා සහභාගීත්වය (66 - 70)
 // ==========================================
 function createSec07OtherSocietyRow(value = "", showRemove = true) {
   const row = document.createElement("div");
@@ -1300,7 +1307,7 @@ function initSection07Logic() {
 }
 
 // ==========================================
-// Section 08: ආධාර, විදෙස්ගතවූවන් හා සුභසාධන තොරතුරු (54 - 80)
+// Section 08 & 09: ආධාර, විදෙස්ගතවූවන්, සුභසාධන, බැංකු හා ණය
 // ==========================================
 function toggleSec08WelfareOther(selectEl) {
   const card = selectEl ? selectEl.closest(".dynamic-card") : null;
@@ -1335,15 +1342,15 @@ function addMaterialAidCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-4">
-          <label class="form-label">55. ලැබූ වර්ෂය</label>
+          <label class="form-label">(i). ලැබූ වර්ෂය</label>
           <input type="number" class="form-control" data-field="year" min="1950" max="2100" placeholder="උදා: 2025" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">56. ලැබූ ප්‍රමාණය</label>
+          <label class="form-label">(ii). ලැබූ ප්‍රමාණය</label>
           <input type="text" class="form-control" data-field="quantity" placeholder="ලැබූ ප්‍රමාණය" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">57. ලබා දුන් ආයතනය / වැඩසටහන</label>
+          <label class="form-label">(iii). ලබා දුන් ආයතනය / වැඩසටහන</label>
           <input type="text" class="form-control" data-field="institution" placeholder="ආයතනය හෝ වැඩසටහන" />
         </div>
       </div>
@@ -1368,15 +1375,15 @@ function addCashAidCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-4">
-          <label class="form-label">59. ලැබූ වර්ෂය</label>
+          <label class="form-label">(i). ලැබූ වර්ෂය</label>
           <input type="number" class="form-control" data-field="year" min="1950" max="2100" placeholder="උදා: 2025" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">60. ලබා ගත් මුදල (රු.)</label>
+          <label class="form-label">(ii). ලබා ගත් මුදල (රු.)</label>
           <input type="number" step="0.01" class="form-control" data-field="amount" placeholder="රු." />
         </div>
         <div class="col-md-4">
-          <label class="form-label">61. ලබා දුන් ආයතනය / වැඩසටහන</label>
+          <label class="form-label">(iii). ලබා දුන් ආයතනය / වැඩසටහන</label>
           <input type="text" class="form-control" data-field="institution" placeholder="ආයතනය හෝ වැඩසටහන" />
         </div>
       </div>
@@ -1521,7 +1528,7 @@ function addLandCard(showRemove = true) {
     `
       <div class="row g-3 mb-3">
         <div class="col-md-6">
-          <label class="form-label">21. ඉඩමේ ප්‍රමාණය</label>
+          <label class="form-label">(i). ඉඩමේ ප්‍රමාණය</label>
           <select class="form-select" data-field="land_size_band">
             <option value="">තෝරන්න...</option>
             <option value="අක්කර 1/4 ට අඩුයි">අක්කර 1/4 ට අඩුයි</option>
@@ -1531,15 +1538,15 @@ function addLandCard(showRemove = true) {
           </select>
         </div>
         <div class="col-md-6">
-          <label class="form-label">22. ඉඩම් අයිතිකරුගේ නම</label>
+          <label class="form-label">(ii). ඉඩම් අයිතිකරුගේ නම</label>
           <input type="text" class="form-control" data-field="owner_name" placeholder="ඉඩම් අයිතිකරුගේ නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">23. බලපත්‍ර / ඔප්පු අංකය</label>
+          <label class="form-label">(iii). බලපත්‍ර / ඔප්පු අංකය</label>
           <input type="text" class="form-control" data-field="deed_or_permit_no" placeholder="බලපත්‍ර / ඔප්පු අංකය" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">24. ඉඩමේ ප්‍රමාණය (අක්කර / රූඩ් / පර්චස්)</label>
+          <label class="form-label">(iv). ඉඩමේ ප්‍රමාණය (අක්කර / රූඩ් / පර්චස්)</label>
           <input type="text" class="form-control" data-field="land_extent_details" placeholder="උදා: අක්කර 1 රූඩ් 2 පර්චස් 10" />
         </div>
       </div>
@@ -1547,7 +1554,7 @@ function addLandCard(showRemove = true) {
       <div class="sub-panel mb-0 bg-white">
         <div class="row g-3 align-items-end">
           <div class="col-md-4">
-            <label class="form-label">25. ඉඩමේ වගාවන් (වගා කර ඇතිද?)</label>
+            <label class="form-label">(v). ඉඩමේ වගාවන් (වගා කර ඇතිද?)</label>
             <select class="form-select" data-field="cultivated_status" onchange="toggleLandCropInputs(this)">
               <option value="">තෝරන්න...</option>
               <option value="ඇත">ඇත</option>
@@ -1557,7 +1564,7 @@ function addLandCard(showRemove = true) {
         </div>
 
         <div class="land-crops-panel d-none mt-3">
-          <label class="form-label d-block">වගා කර ඇති බෝග තෝරන්න:</label>
+          <label class="form-label d-block">(vi). වගා කර ඇති බෝග තෝරන්න:</label>
           <div class="row g-2">
             ${cropCheckboxesHtml}
             <div class="col-6 col-md-3">
@@ -1568,7 +1575,7 @@ function addLandCard(showRemove = true) {
             </div>
           </div>
           <div class="land-crop-other-wrap d-none mt-2">
-            <label class="form-label">වෙනත් වගා (සඳහන් කරන්න)</label>
+            <label class="form-label">(vii). වෙනත් වගා (සඳහන් කරන්න)</label>
             <input type="text" class="form-control" data-field="other_crop_text" placeholder="වෙනත් බෝග වර්ග" />
           </div>
         </div>
@@ -1594,19 +1601,19 @@ function addLivestockCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">සතුන් වර්ගය</label>
+          <label class="form-label">(i). සතුන් වර්ගය</label>
           <input type="text" class="form-control" data-field="animal_type" placeholder="එළුවන්, කුකුළන්, ගවයින්" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">සතුන් ප්‍රමාණය</label>
+          <label class="form-label">(ii). සතුන් ප්‍රමාණය</label>
           <input type="number" class="form-control" data-field="animal_count" min="0" placeholder="0" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">මාසික ආදායම (රු.)</label>
+          <label class="form-label">(iii). මාසික ආදායම (රු.)</label>
           <input type="text" class="form-control" data-field="monthly_income" placeholder="රු." />
         </div>
         <div class="col-md-3">
-          <label class="form-label">අවශ්‍යතා / ගැටලු</label>
+          <label class="form-label">(iv). අවශ්‍යතා / ගැටලු</label>
           <input type="text" class="form-control" data-field="needs" placeholder="කූඩු / ආහාර / එන්නත්" />
         </div>
       </div>
@@ -1631,15 +1638,15 @@ function addVehicleCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-4">
-          <label class="form-label">වාහන වර්ගය</label>
+          <label class="form-label">(i). වාහන වර්ගය</label>
           <input type="text" class="form-control" data-field="vehicle_type" placeholder="යතුරුපැදිය / ත්‍රිරෝද රථය" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">අයිතිකරු</label>
+          <label class="form-label">(ii). අයිතිකරු</label>
           <input type="text" class="form-control" data-field="owner" placeholder="අයිතිකරුගේ නම" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">වාහන අංකය</label>
+          <label class="form-label">(iii). වාහන අංකය</label>
           <input type="text" class="form-control" data-field="vehicle_no" placeholder="WP ABC-1234" />
         </div>
       </div>
@@ -1648,7 +1655,7 @@ function addVehicleCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
-// 62 - 64: විදෙස්ගත වූවන්
+// විදෙස්ගත වූවන්
 function addAbroadCard(showRemove = true) {
   const containerId = "abroadContainer";
   const container = document.getElementById(containerId);
@@ -1665,11 +1672,11 @@ function addAbroadCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">63. විදෙස් ගත වූ රට</label>
+          <label class="form-label">(i). විදෙස් ගත වූ රට</label>
           <input type="text" class="form-control" data-field="country" placeholder="රටේ නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">64. විදෙස් ගත වූ වර්ෂය</label>
+          <label class="form-label">(ii). විදෙස් ගත වූ වර්ෂය</label>
           <input type="number" class="form-control" data-field="year" min="1950" max="2100" placeholder="උදා: 2023" />
         </div>
       </div>
@@ -1678,7 +1685,7 @@ function addAbroadCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
-// 65 - 67: මව / පියා අහිමි වූ දරුවන්
+// මව / පියා අහිමි වූ දරුවන්
 function addOrphanCard(showRemove = true) {
   const containerId = "orphanContainer";
   const container = document.getElementById(containerId);
@@ -1695,11 +1702,11 @@ function addOrphanCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">66. දරුවාගේ නම</label>
+          <label class="form-label">(i). දරුවාගේ නම</label>
           <input type="text" class="form-control" data-field="name" placeholder="දරුවාගේ නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">67. දරුවාගේ උපන් දිනය</label>
+          <label class="form-label">(ii). දරුවාගේ උපන් දිනය</label>
           <input type="date" class="form-control" data-field="dob" />
         </div>
       </div>
@@ -1708,7 +1715,7 @@ function addOrphanCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
-// 68 - 72: විශේෂ ආබාධ සහිත පුද්ගලයින්
+// විශේෂ ආබාධ සහිත පුද්ගලයින්
 function addDisabilityCard(showRemove = true) {
   const containerId = "disabilityContainer";
   const container = document.getElementById(containerId);
@@ -1725,7 +1732,7 @@ function addDisabilityCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">69. ආබාධයේ ස්වභාවය</label>
+          <label class="form-label">(i). ආබාධයේ ස්වභාවය</label>
           <select class="form-select" data-field="disability_type">
             <option value="">තෝරන්න...</option>
             <option value="දෘශ්‍යාබාධ">දෘශ්‍යාබාධ</option>
@@ -1741,15 +1748,15 @@ function addDisabilityCard(showRemove = true) {
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label">70. නම</label>
+          <label class="form-label">(ii). නම</label>
           <input type="text" class="form-control" data-field="name" placeholder="නම" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">71. උපන් දිනය</label>
+          <label class="form-label">(iii). උපන් දිනය</label>
           <input type="date" class="form-control" data-field="dob" />
         </div>
         <div class="col-md-3">
-          <label class="form-label">72. ජා.හැ. අංකය</label>
+          <label class="form-label">(iv). ජා.හැ. අංකය</label>
           <input type="text" class="form-control" data-field="nic" placeholder="NIC අංකය" />
         </div>
       </div>
@@ -1758,7 +1765,7 @@ function addDisabilityCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
-// 73 - 75: මත්පැන් / දුම්වැටි / මත්ද්‍රව්‍ය වලට ඇබ්බැහි වූවන්
+// මත්පැන් / දුම්වැටි / මත්ද්‍රව්‍ය වලට ඇබ්බැහි වූවන්
 function addAddictionCard(showRemove = true) {
   const containerId = "addictionContainer";
   const container = document.getElementById(containerId);
@@ -1775,11 +1782,11 @@ function addAddictionCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">74. නම</label>
+          <label class="form-label">(i). නම</label>
           <input type="text" class="form-control" data-field="name" placeholder="නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">75. උපන් දිනය</label>
+          <label class="form-label">(ii). උපන් දිනය</label>
           <input type="date" class="form-control" data-field="dob" />
         </div>
       </div>
@@ -1788,7 +1795,7 @@ function addAddictionCard(showRemove = true) {
   appendCard(containerId, card);
 }
 
-// 76 - 80: රජයේ විවිධ සමාජ ආධාර ලැබෙන පුද්ගලයින්
+// රජයේ විවිධ සමාජ ආධාර ලැබෙන පුද්ගලයින්
 function addWelfareCard(showRemove = true) {
   const containerId = "welfareContainer";
   const container = document.getElementById(containerId);
@@ -1805,19 +1812,19 @@ function addWelfareCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">77. නම</label>
+          <label class="form-label">(i). නම</label>
           <input type="text" class="form-control" data-field="name" placeholder="නම" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">78. ජාතික හැඳුනුම්පත් අංකය</label>
+          <label class="form-label">(ii). ජාතික හැඳුනුම්පත් අංකය</label>
           <input type="text" class="form-control" data-field="nic" placeholder="NIC අංකය" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">79. දුරකථන අංකය</label>
+          <label class="form-label">(iii). දුරකථන අංකය</label>
           <input type="tel" class="form-control" data-field="phone" placeholder="දුරකථන අංකය" />
         </div>
         <div class="col-md-6">
-          <label class="form-label">80. දීමනාවේ ස්වභාවය</label>
+          <label class="form-label">(iv). දීමනාවේ ස්වභාවය</label>
           <select class="form-select" data-field="allowance_type" onchange="toggleSec08WelfareOther(this)">
             <option value="">තෝරන්න...</option>
             <option value="අස්වැසුම">අස්වැසුම</option>
@@ -1832,7 +1839,7 @@ function addWelfareCard(showRemove = true) {
           </select>
         </div>
         <div class="col-12 d-none sec08-welfare-other-wrap">
-          <label class="form-label">වෙනත් දීමනාවේ ස්වභාවය</label>
+          <label class="form-label">(v). වෙනත් දීමනාවේ ස්වභාවය</label>
           <input type="text" class="form-control" data-field="allowance_other" placeholder="වෙනත් දීමනාව සඳහන් කරන්න" />
         </div>
       </div>
@@ -1840,6 +1847,7 @@ function addWelfareCard(showRemove = true) {
   );
   appendCard(containerId, card);
 }
+
 function addBankCard(showRemove = true) {
   const containerId = "bankContainer";
   const container = document.getElementById(containerId);
@@ -1856,15 +1864,15 @@ function addBankCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-4">
-          <label class="form-label">81. බැංකුවේ නම</label>
+          <label class="form-label">(i). බැංකුවේ නම</label>
           <input type="text" class="form-control" data-field="bank_name" placeholder="බැංකුවේ නම" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">82. බැංකු ගිණුම් අංකය (කැමති නම්)</label>
+          <label class="form-label">(ii). බැංකු ගිණුම් අංකය (කැමති නම්)</label>
           <input type="text" class="form-control" data-field="account_no" placeholder="ගිණුම් අංකය (විකල්ප)" />
         </div>
         <div class="col-md-4">
-          <label class="form-label">83. බැංකු ශාඛාව</label>
+          <label class="form-label">(iii). බැංකු ශාඛාව</label>
           <input type="text" class="form-control" data-field="branch" placeholder="ශාඛාව" />
         </div>
       </div>
@@ -1889,7 +1897,7 @@ function addLoanCard(showRemove = true) {
     `
       <div class="row g-3">
         <div class="col-md-3">
-          <label class="form-label">85. ණය මූලාශ්‍රය</label>
+          <label class="form-label">(i). ණය මූලාශ්‍රය</label>
           <select class="form-select" data-field="loan_source">
             <option value="">තෝරන්න...</option>
             <option value="රාජ්‍ය / පෞද්ගලික බැංකු">රාජ්‍ය / පෞද්ගලික බැංකු</option>
@@ -1899,7 +1907,7 @@ function addLoanCard(showRemove = true) {
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label">86. ගෙවීමට ඇති මුළු ණය මුදල් ප්‍රමාණය</label>
+          <label class="form-label">(ii). ගෙවීමට ඇති මුළු ණය මුදල් ප්‍රමාණය</label>
           <select class="form-select" data-field="total_loan_amount">
             <option value="">තෝරන්න...</option>
             <option value="රු. 50,000 ට අඩු">රු. 50,000 ට අඩු</option>
@@ -1909,11 +1917,11 @@ function addLoanCard(showRemove = true) {
           </select>
         </div>
         <div class="col-md-3">
-          <label class="form-label">87. මාසික ණය වාරික ප්‍රමාණය</label>
+          <label class="form-label">(iii). මාසික ණය වාරික ප්‍රමාණය</label>
           <input type="text" class="form-control" data-field="monthly_installment" placeholder="රු." />
         </div>
         <div class="col-md-3">
-          <label class="form-label">88. ණය ගෙවීමේ පහසුව</label>
+          <label class="form-label">(iv). ණය ගෙවීමේ පහසුව</label>
           <select class="form-select" data-field="repayment_ease">
             <option value="">තෝරන්න...</option>
             <option value="නියමිත පරිදි ගෙවයි">නියමිත පරිදි ගෙවයි</option>
@@ -1987,20 +1995,22 @@ function bindProgressListeners(root) {
 function updateProgress() {
   const keyIds = [
     "q2_dsd", "q3_gnd", "hh_full_name", "hh_nic", "hh_phone",
-    "hh_ethnicity", "hh_religion", "hh_gender", "hh_dob", "hh_age_2027",
-    "hh_marital_status", "hh_spouse_name", "hh_spouse_dob", "hh_spouse_age_2027",
-    "hh_spouse_occupation", "hh_permanent_address", "hh_mem_male",
-    "hh_mem_female", "hh_female_headed", "hh_education", "hh_job_sector",
-    "hh_job_role", "hh_job_stability", "hh_training_status", "hh_license_status",
-    "ch_school_attending", "ch_not_attending", "ch_job_seeking", "ch_underweight",
-    "ch_malnourished", "ch_nutrition_aid", "q20_land_ownership_status",
-    "q26_cultivated_extent", "q28_animal_count_by_type",
-    "q29_gross_monthly_income", "q29a_home_garden_compost", "q29b_market_access",
-    "sec05_owns_house", "q32_house_nature", "q37_rainwater_harvesting", "q38_toilet_nature",
-    "q45_has_phones", "q47_internet_facility", "q48_has_vehicles",
-    "q54_material_aid_status", "q58_cash_aid_status", "q62_abroad_status",
-    "q65_orphan_status", "q68_disability_status", "q73_addiction_status",
-    "q76_welfare_status"
+    "hh_electoral_reg", "hh_ethnicity", "hh_religion", "hh_gender",
+    "hh_dob", "hh_age_2027", "hh_marital_status", "hh_spouse_name",
+    "hh_spouse_dob", "hh_spouse_age_2027", "hh_spouse_occupation",
+    "hh_permanent_address", "hh_mem_male", "hh_mem_female",
+    "hh_female_headed", "hh_education", "hh_job_sector", "hh_job_role",
+    "hh_job_stability", "hh_training_status", "hh_license_status",
+    "ch_school_attending", "ch_not_attending", "ch_job_seeking",
+    "ch_underweight", "ch_malnourished", "ch_nutrition_aid",
+    "q20_land_ownership_status", "q26_cultivated_extent",
+    "q28_animal_count_by_type", "q29_gross_monthly_income",
+    "q29a_home_garden_compost", "q29b_market_access",
+    "sec05_owns_house", "q32_house_nature", "q37_rainwater_harvesting",
+    "q38_toilet_nature", "q45_has_phones", "q47_internet_facility",
+    "q48_has_vehicles", "q54_material_aid_status", "q58_cash_aid_status",
+    "q62_abroad_status", "q65_orphan_status", "q68_disability_status",
+    "q73_addiction_status", "q76_welfare_status"
   ];
 
   const existingIds = keyIds.filter((id) => document.getElementById(id) !== null);
@@ -2101,9 +2111,7 @@ function buildPayload() {
 
   const m = Number(data.hh_mem_male || 0);
   const f = Number(data.hh_mem_female || 0);
-  const u18 = Number(data.hh_mem_under18 || 0);
-  const o60 = Number(data.hh_mem_over60 || 0);
-  data.hh_members_total_calc = m + f + u18 + o60;
+  data.hh_members_total_calc = m + f;
 
   data.q27_livestock = collectCheckboxGroup("q27_livestock").join(", ");
   data.q36_energy_sources = collectCheckboxGroup("q36_energy_sources").join(", ");
@@ -2126,7 +2134,7 @@ function buildPayload() {
   data.sec06_vehicle_cards =
     data.q48_has_vehicles === "ඔව්" ? collectSec06VehicleCards() : [];
 
-  // Section 08 (54 - 80) Dynamic Cards
+  // Section 08 Dynamic Cards
   data.material_aid_cards =
     data.q54_material_aid_status === "ඔව්" ? collectCardData("materialAidContainer") : [];
   data.cash_aid_cards =
@@ -2200,13 +2208,13 @@ async function handleFormSubmit(e) {
 
   if (!dsd || !gnd) {
     showStep(1);
-    showStatus("error", "කරුණාකර අනිවාර්ය (*) මූලික තොරතුරු (ප්‍රාදේශීය ලේකම් කොට්ඨාසය සහ ග්‍රාම නිලධාරී වසම) තෝරන්න.");
+    showStatus("error", "කරුණාකර අනිවාර්ය (*) මූලික තොරතුරු (02. ප්‍රාදේශීය ලේකම් කොට්ඨාසය සහ 03. ග්‍රාම නිලධාරී වසම) තෝරන්න.");
     return;
   }
 
   if (fullNameEl && !fullName) {
     showStep(2);
-    showStatus("error", "කරුණාකර අනිවාර්ය (*) තොරතුර (01. සම්පූර්ණ නම) ඇතුළත් කරන්න.");
+    showStatus("error", "කරුණාකර අනිවාර්ය (*) තොරතුර (09. සම්පූර්ණ නම) ඇතුළත් කරන්න.");
     return;
   }
 
