@@ -2232,12 +2232,32 @@ async function handleFormSubmit(e) {
 
   try {
     const payload = buildPayload();
-    await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
+    let assignedNo = null;
+    let assignedAppId = "";
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (!result || result.ok === false) {
+        throw new Error((result && result.error) || "Server error");
+      }
+      if (typeof result.assignedNo !== "undefined") {
+        assignedNo = Number(result.assignedNo);
+        assignedAppId = result.appId || `PKS-2027-${formatAppNo(assignedNo)}`;
+      }
+    } catch (corsOrNetErr) {
+      // Fallback: response කියවීමට නොහැකි නම් no-cors මගින් යවයි
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
 
     saveSurveyorPrefs(false);
 
@@ -2246,18 +2266,22 @@ async function handleFormSubmit(e) {
       registerSubmittedNic(nicEl.value.trim());
     }
 
-    let lastNo = Number(localStorage.getItem(APP_COUNTER_STORAGE_KEY) || "0") || 0;
-    lastNo += 1;
+    if (assignedNo === null || isNaN(assignedNo)) {
+      const cached = Number(localStorage.getItem(APP_COUNTER_STORAGE_KEY) || "0") || 0;
+      assignedNo = cached + 1;
+      assignedAppId = `PKS-2027-${formatAppNo(assignedNo)}`;
+    }
+
     try {
-      localStorage.setItem(APP_COUNTER_STORAGE_KEY, String(lastNo));
+      localStorage.setItem(APP_COUNTER_STORAGE_KEY, String(assignedNo));
     } catch (err) {
       // Ignore storage errors
     }
-    renderApplicationBadges(lastNo, true);
+    renderApplicationBadges(assignedNo, true);
 
     showStatus(
       "success",
-      `සාර්ථකයි! අයදුම්පත් අංකය PKS-2027-${formatAppNo(lastNo)} යටතේ යොමු කරන ලදී. ඊළඟ අයදුම්පත: PKS-2027-${formatAppNo(lastNo + 1)}`
+      `සාර්ථකයි! අයදුම්පත් අංකය ${assignedAppId} යටතේ යොමු කරන ලදී. ඊළඟ අයදුම්පත: PKS-2027-${formatAppNo(assignedNo + 1)}`
     );
   } catch (err) {
     showStatus("error", "දත්ත යැවීමේදී ගැටලුවක් ඇති විය. අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.");
